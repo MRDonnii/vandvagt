@@ -81,7 +81,7 @@ class VandvagtNightUsageSensor(VandvagtEntity, SensorEntity):
     """Total water usage in liters during the configured night window."""
 
     _attr_device_class = SensorDeviceClass.WATER
-    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_state_class = SensorStateClass.TOTAL
     _attr_native_unit_of_measurement = UnitOfVolume.LITERS
     _attr_icon = "mdi:weather-night"
 
