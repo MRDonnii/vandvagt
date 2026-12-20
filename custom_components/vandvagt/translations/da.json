@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vandvagt – Sensorer og ventil",
+        "description": "Vælg mindst én vandmåler, flow-sensor eller lækagesensor. Hovedvandventil, tilstedeværelse og hvidevarer er valgfrie.",
+        "data": {
+          "water_meter_entity": "Vandmåler (total forbrug i m³ eller L)",
+          "flow_sensor_entity": "Aktuel flow-sensor (L/min, L/t eller m³/t)",
+          "leak_sensors": "Vandlækagesensorer",
+          "shutoff_valve_entity": "Hovedvandventil (valve eller switch)",
+          "presence_entity": "Tilstedeværelse / hjemme-zone (fx zone.home)",
+          "appliance_power_entities": "Hvidevarer effekt-sensorer (vaske-/opvaskemaskine)"
+        }
+      },
+      "thresholds": {
+        "title": "Grænseværdier og natvindue",
+        "description": "Indstil natvindue samt grænser for kontinuerligt flow, time-, nat-, dags- og udeforbrug. Sæt en grænse til 0 for at deaktivere den.",
+        "data": {
+          "night_start": "Natvindue start",
+          "night_end": "Natvindue slut",
+          "max_liters_per_hour": "Maks. forbrug pr. time",
+          "max_continuous_flow_min": "Maks. sammenhængende flow",
+          "max_night_liters": "Maks. natforbrug",
+          "min_night_pause_min": "Mindste sammenhængende natpause (dryp-tjek)",
+          "max_daily_liters": "Maks. dagsforbrug (0 = slået fra)",
+          "away_max_liters": "Maks. forbrug mens ingen er hjemme",
+          "away_delay_min": "Forsinkelse før ude-overvågning aktiveres"
+        }
+      },
+      "notifications": {
+        "title": "Notifikationer og pause",
+        "description": "Indstil notifikationstjenester (kommasepareret, fx notify.mobile_app_telefon), eskalering og standard pause-varighed.",
+        "data": {
+          "notify_services": "Notifikationstjenester (kommasepareret)",
+          "persistent_notification": "Vis vedvarende besked i Home Assistant",
+          "escalation_minutes": "Eskaleringsinterval (0 = ingen eskalering)",
+          "pause_duration_min": "Standard pause-varighed (havevanding / pool)"
+        }
+      }
+    },
+    "error": {
+      "no_source_selected": "Vælg mindst én vandmåler, flow-sensor eller lækagesensor.",
+      "invalid_time": "Ugyldigt klokkeslæt (brug HH:MM).",
+      "same_night_times": "Natvindue start og slut må ikke være ens."
+    },
+    "abort": {
+      "single_instance_allowed": "Vandvagt er allerede konfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vandvagt indstillinger",
+        "menu_options": {
+          "sensors": "Sensorer, ventil og tilstedeværelse",
+          "thresholds": "Grænseværdier og natvindue",
+          "notifications": "Notifikationer, eskalering og pause"
+        }
+      },
+      "sensors": {
+        "title": "Sensorer, ventil og tilstedeværelse",
+        "data": {
+          "water_meter_entity": "Vandmåler (total forbrug i m³ eller L)",
+          "flow_sensor_entity": "Aktuel flow-sensor (L/min, L/t eller m³/t)",
+          "leak_sensors": "Vandlækagesensorer",
+          "shutoff_valve_entity": "Hovedvandventil (valve eller switch)",
+          "presence_entity": "Tilstedeværelse / hjemme-zone",
+          "appliance_power_entities": "Hvidevarer effekt-sensorer"
+        }
+      },
+      "thresholds": {
+        "title": "Grænseværdier og natvindue",
+        "data": {
+          "night_start": "Natvindue start",
+          "night_end": "Natvindue slut",
+          "max_liters_per_hour": "Maks. forbrug pr. time",
+          "max_continuous_flow_min": "Maks. sammenhængende flow",
+          "max_night_liters": "Maks. natforbrug",
+          "min_night_pause_min": "Mindste sammenhængende natpause (dryp-tjek)",
+          "max_daily_liters": "Maks. dagsforbrug (0 = slået fra)",
+          "away_max_liters": "Maks. forbrug mens ingen er hjemme",
+          "away_delay_min": "Forsinkelse før ude-overvågning aktiveres"
+        }
+      },
+      "notifications": {
+        "title": "Notifikationer, eskalering og pause",
+        "data": {
+          "notify_services": "Notifikationstjenester (kommasepareret)",
+          "persistent_notification": "Vis vedvarende besked i Home Assistant",
+          "escalation_minutes": "Eskaleringsinterval (0 = ingen eskalering)",
+          "pause_duration_min": "Standard pause-varighed (havevanding / pool)"
+        }
+      }
+    },
+    "error": {
+      "no_source_selected": "Vælg mindst én vandmåler, flow-sensor eller lækagesensor.",
+      "invalid_time": "Ugyldigt klokkeslæt (brug HH:MM).",
+      "same_night_times": "Natvindue start og slut må ikke være ens."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "leak": {
+        "name": "Vandlækage"
+      },
+      "abnormal_flow": {
+        "name": "Unormalt vandflow"
+      },
+      "night_usage": {
+        "name": "Unormalt natforbrug"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "paused": "På pause",
+          "warning": "Advarsel",
+          "leak": "Vandlækage",
+          "valve_closed": "Ventil lukket"
+        }
+      },
+      "continuous_flow": {
+        "name": "Kontinuerligt flow"
+      },
+      "night_usage": {
+        "name": "Natforbrug"
+      },
+      "estimated_leak_rate": {
+        "name": "Estimeret lækagerate"
+      }
+    },
+    "switch": {
+      "auto_shutoff": {
+        "name": "Automatisk lukning af ventil"
+      },
+      "pause": {
+        "name": "Pause / havevanding"
+      }
+    },
+    "button": {
+      "reset_alarm": {
+        "name": "Nulstil alarm"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+reset_alarm:
+  name: Nulstil alarm
+  description: Nulstiller aktiv vandlækage- eller forbrugsalarm og rydder notifikationer.
+
+pause:
+  name: Sæt på pause
+  description: Sætter flow- og forbrugsalarmer midlertidigt på pause (fx ved havevanding eller pool-opfyldning). Fysiske lækagesensorer alarmerer stadig.
+  fields:
+    duration_minutes:
+      name: Varighed (minutter)
+      description: Antal minutter pausen skal vare. Hvis udeladt bruges standardvarigheden fra indstillingerne.
+      example: 90
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+    reason:
+      name: Årsag
+      description: Valgfri beskrivelse af pausen (fx "Havevanding" eller "Pool-opfyldning").
+      example: Havevanding
+      selector:
+        text:
+
+resume:
+  name: Genoptag overvågning
+  description: Afslutter en aktiv pause med det samme.
+
+close_valve:
+  name: Luk hovedvandventil
+  description: Lukker den konfigurerede hovedvandventil manuelt.

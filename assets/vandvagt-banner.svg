@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="Vandvagt – Home Assistant vandlækage- og flowovervågning">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1f3a" />
+      <stop offset="55%" stop-color="#0e3a5f" />
+      <stop offset="100%" stop-color="#0f5d7a" />
+    </linearGradient>
+    <linearGradient id="drop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="280" rx="20" fill="url(#bg)" />
+
+  <!-- Subtle wave accents -->
+  <path d="M0 230 Q 240 190 480 225 T 960 215 L 960 280 L 0 280 Z" fill="#38bdf8" fill-opacity="0.08" />
+  <path d="M0 250 Q 280 220 560 245 T 960 240 L 960 280 L 0 280 Z" fill="#38bdf8" fill-opacity="0.10" />
+
+  <!-- Shield + Water Drop Emblem -->
+  <g transform="translate(52, 48)">
+    <path d="M58 6 L108 26 L108 78 C108 118 82 146 58 160 C34 146 8 118 8 78 L8 26 Z"
+          fill="#0c2a4d" stroke="#38bdf8" stroke-width="3" />
+    <path d="M58 34 C58 34 32 69 32 90 C32 105 43.6 118 58 118 C72.4 118 84 105 84 90 C84 69 58 34 58 34 Z"
+          fill="url(#drop)" />
+    <path d="M46 92 C46 99 51 105 58 106" fill="none" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="195" y="102" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="800" fill="#f8fafc" letter-spacing="0.5">
+    Vandvagt
+  </text>
+  <text x="195" y="134" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17" fill="#bae6fd">
+    Intelligent vandlækage-, flow- og natforbrugsovervågning til Home Assistant
+  </text>
+
+  <!-- Architecture flow cards -->
+  <g transform="translate(195, 162)" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+    <!-- Input box -->
+    <rect x="0" y="0" width="215" height="74" rx="12" fill="url(#card)" stroke="#38bdf8" stroke-opacity="0.35" />
+    <text x="16" y="26" font-size="13" font-weight="700" fill="#7dd3fc">SENSORER</text>
+    <text x="16" y="45" font-size="12" fill="#e2e8f0">Vandmåler (m³ / L) &amp; flow</text>
+    <text x="16" y="62" font-size="12" fill="#cbd5e1">Lækagesensorer &amp; tilstedeværelse</text>
+
+    <!-- Arrow 1 -->
+    <path d="M225 37 L249 37 M243 31 L250 37 L243 43" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Engine box -->
+    <rect x="258" y="0" width="215" height="74" rx="12" fill="url(#card)" stroke="#38bdf8" stroke-opacity="0.35" />
+    <text x="274" y="26" font-size="13" font-weight="700" fill="#7dd3fc">ANALYSE</text>
+    <text x="274" y="45" font-size="12" fill="#e2e8f0">Spike-filter &amp; kontinuerligt flow</text>
+    <text x="274" y="62" font-size="12" fill="#cbd5e1">Natpause, dryp &amp; pause-tilstand</text>
+
+    <!-- Arrow 2 -->
+    <path d="M483 37 L507 37 M501 31 L508 37 L501 43" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Action box -->
+    <rect x="516" y="0" width="215" height="74" rx="12" fill="url(#card)" stroke="#38bdf8" stroke-opacity="0.35" />
+    <text x="532" y="26" font-size="13" font-weight="700" fill="#7dd3fc">HANDLING</text>
+    <text x="532" y="45" font-size="12" fill="#e2e8f0">Eskalerende notifikationer</text>
+    <text x="532" y="62" font-size="12" fill="#cbd5e1">Auto-luk af hovedvandventil</text>
+  </g>
+</svg>

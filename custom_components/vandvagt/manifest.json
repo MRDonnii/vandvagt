@@ -1,0 +1,15 @@
+{
+  "domain": "vandvagt",
+  "name": "Vandvagt",
+  "codeowners": [
+    "@MRDonnii"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/MRDonnii/vandvagt",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/MRDonnii/vandvagt/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0b1"
+}

@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vandvagt – Sensors and valve",
+        "description": "Select at least one water meter, flow sensor, or leak sensor. Main shutoff valve, presence, and appliances are optional.",
+        "data": {
+          "water_meter_entity": "Water meter (cumulative m³ or L)",
+          "flow_sensor_entity": "Live flow sensor (L/min, L/h, or m³/h)",
+          "leak_sensors": "Water leak sensors",
+          "shutoff_valve_entity": "Main shutoff valve (valve or switch)",
+          "presence_entity": "Presence / home zone (e.g. zone.home)",
+          "appliance_power_entities": "Appliance power sensors (washer/dishwasher)"
+        }
+      },
+      "thresholds": {
+        "title": "Thresholds and night window",
+        "description": "Configure the night window and limits for continuous flow, hourly, night, daily, and away usage. Set a limit to 0 to disable it.",
+        "data": {
+          "night_start": "Night window start",
+          "night_end": "Night window end",
+          "max_liters_per_hour": "Max usage per hour",
+          "max_continuous_flow_min": "Max continuous flow",
+          "max_night_liters": "Max night usage",
+          "min_night_pause_min": "Minimum continuous night pause (drip check)",
+          "max_daily_liters": "Max daily usage (0 = disabled)",
+          "away_max_liters": "Max usage while away",
+          "away_delay_min": "Delay before arming away monitoring"
+        }
+      },
+      "notifications": {
+        "title": "Notifications and pause",
+        "description": "Configure notification services (comma-separated, e.g. notify.mobile_app_phone), escalation, and default pause duration.",
+        "data": {
+          "notify_services": "Notification services (comma-separated)",
+          "persistent_notification": "Create persistent notification in Home Assistant",
+          "escalation_minutes": "Escalation interval (0 = disabled)",
+          "pause_duration_min": "Default pause duration (watering / pool fill)"
+        }
+      }
+    },
+    "error": {
+      "no_source_selected": "Select at least one water meter, flow sensor, or leak sensor.",
+      "invalid_time": "Invalid time format (use HH:MM).",
+      "same_night_times": "Night window start and end cannot be identical."
+    },
+    "abort": {
+      "single_instance_allowed": "Vandvagt is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vandvagt options",
+        "menu_options": {
+          "sensors": "Sensors, valve, and presence",
+          "thresholds": "Thresholds and night window",
+          "notifications": "Notifications, escalation, and pause"
+        }
+      },
+      "sensors": {
+        "title": "Sensors, valve, and presence",
+        "data": {
+          "water_meter_entity": "Water meter (cumulative m³ or L)",
+          "flow_sensor_entity": "Live flow sensor (L/min, L/h, or m³/h)",
+          "leak_sensors": "Water leak sensors",
+          "shutoff_valve_entity": "Main shutoff valve (valve or switch)",
+          "presence_entity": "Presence / home zone",
+          "appliance_power_entities": "Appliance power sensors"
+        }
+      },
+      "thresholds": {
+        "title": "Thresholds and night window",
+        "data": {
+          "night_start": "Night window start",
+          "night_end": "Night window end",
+          "max_liters_per_hour": "Max usage per hour",
+          "max_continuous_flow_min": "Max continuous flow",
+          "max_night_liters": "Max night usage",
+          "min_night_pause_min": "Minimum continuous night pause (drip check)",
+          "max_daily_liters": "Max daily usage (0 = disabled)",
+          "away_max_liters": "Max usage while away",
+          "away_delay_min": "Delay before arming away monitoring"
+        }
+      },
+      "notifications": {
+        "title": "Notifications, escalation, and pause",
+        "data": {
+          "notify_services": "Notification services (comma-separated)",
+          "persistent_notification": "Create persistent notification in Home Assistant",
+          "escalation_minutes": "Escalation interval (0 = disabled)",
+          "pause_duration_min": "Default pause duration (watering / pool fill)"
+        }
+      }
+    },
+    "error": {
+      "no_source_selected": "Select at least one water meter, flow sensor, or leak sensor.",
+      "invalid_time": "Invalid time format (use HH:MM).",
+      "same_night_times": "Night window start and end cannot be identical."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "leak": {
+        "name": "Water leak"
+      },
+      "abnormal_flow": {
+        "name": "Abnormal water flow"
+      },
+      "night_usage": {
+        "name": "Abnormal night usage"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "ok": "OK",
+          "paused": "Paused",
+          "warning": "Warning",
+          "leak": "Water leak",
+          "valve_closed": "Valve closed"
+        }
+      },
+      "continuous_flow": {
+        "name": "Continuous flow"
+      },
+      "night_usage": {
+        "name": "Night usage"
+      },
+      "estimated_leak_rate": {
+        "name": "Estimated leak rate"
+      }
+    },
+    "switch": {
+      "auto_shutoff": {
+        "name": "Automatic valve shutoff"
+      },
+      "pause": {
+        "name": "Pause / garden watering"
+      }
+    },
+    "button": {
+      "reset_alarm": {
+        "name": "Reset alarm"
+      }
+    }
+  }
+}
