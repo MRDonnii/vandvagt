@@ -1,8 +1,31 @@
-![Vandvagt banner](assets/vandvagt-banner.svg)
+![Vandvagt logo](assets/logo.png)
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge)](https://hacs.xyz/)
+[![CI](https://img.shields.io/github/actions/workflow/status/MRDonnii/vandvagt/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/MRDonnii/vandvagt/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/MRDonnii/vandvagt?include_prereleases&style=for-the-badge)](https://github.com/MRDonnii/vandvagt/releases)
+[![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Integration-18BCF2.svg?style=for-the-badge&logo=home-assistant&logoColor=white)](https://www.home-assistant.io/)
 
 # Vandvagt
 
-**Vandvagt** er en dansk Home Assistant-integration (HACS) der samler overvågning af vandmålere, aktuelt vandflow, fysiske vandlækagesensorer, unormalt nat- og dagsforbrug, valgfri automatisk lukning af hovedvandventil samt eskalerende notifikationer i én samlet integration med fuldt UI-setup.
+**Vandvagt** er en dansk Home Assistant-integration (HACS), der beskytter boligen mod vandskader og skjult spild ved at kombinere fysiske lækagesensorer, vandmåler/flow-analyse, natforbrug, ude-overvågning og valgfri automatisk lukning af hovedvandventilen.
+
+---
+
+## Hvad gør den & hvad bruges den til?
+
+En lille skjult utæthed eller et løbende toilet kan koste tusindvis af kroner om året — og en sprunget slange mens ingen er hjemme kan ødelægge et helt hus på under en time.
+
+- **Øjeblikkelig lækagebeskyttelse:** Reagerer med det samme på fysiske lækagesensorer — også selvom flow-overvågningen midlertidigt er sat på pause (fx ved havevanding).
+- **Opdager dryp og løbende toiletter:** Analyserer dit natvindue og slår alarm, hvis vandet aldrig holder en sammenhængende pause.
+- **Smart ude-beskyttelse uden falske alarmer:** Kender forskel på en tændt opvaskemaskine/vaskemaskine og uventet vandforbrug når huset er tomt — og kan lukke en motoriseret hovedvandventil automatisk.
+- **Hvem er den til?** Husejere og sommerhusejere med vandmåler-aflæsning og/eller lækagesensorer, der vil have ro i maven døgnet rundt.
+
+## Tilhørende dashboard-kort
+
+Integrationen har sit eget skræddersyede Lovelace-kort i kortpakken **[MRDonnii/ha-smart-home-cards](https://github.com/MRDonnii/ha-smart-home-cards)** (installeres nemt via HACS):
+
+- **Dedikeret kort:** `custom:ha-vandvagt-card` — viser live-status, nøgletal og hurtige betjeningsknapper i et gennemført, mobilvenligt design.
+- **Samlet hus-overblik (`custom:ha-hus-helbred-card`):** Indgår også som en del af det samlede sundheds- og driftsoverblik i `ha-smart-home-cards`, så du kan se husets tilstand på ét kort.
 
 ---
 
