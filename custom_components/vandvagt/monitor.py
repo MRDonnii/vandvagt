@@ -486,10 +486,11 @@ class WaterMonitor:
                 active_alerts.append(ALERT_HOURLY_USAGE)
                 reasons.append(f"Højt timeforbrug: {hour_stats.liters:.0f} L/t")
 
-            # 3. Continuous flow duration
+            # 3. Continuous flow duration (double threshold while dishwasher/washer is running)
+            continuous_limit = self.config.max_continuous_flow_min * (2.0 if appliance_active else 1.0)
             if (
-                self.config.max_continuous_flow_min > 0
-                and continuous_flow_min >= self.config.max_continuous_flow_min
+                continuous_limit > 0
+                and continuous_flow_min >= continuous_limit
             ):
                 active_alerts.append(ALERT_CONTINUOUS_FLOW)
                 reasons.append(f"Kontinuerligt vandflow i {continuous_flow_min:.0f} min")
